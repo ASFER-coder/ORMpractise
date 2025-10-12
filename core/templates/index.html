@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home Page</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container{
+            width: 80%;
+            margin: auto;
+        }
+        .title{
+            font-size: 40px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .title-desc{
+            font-size: 20px;
+            text-align: center;
+            margin-top: 10px;
+            color: gray;
+        }
+        .barcha-dokonlar{
+            font-size: 30px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            color: green;
+        }
+        .dokon-card{
+            border: 1px solid gray;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .maxsulotlar-listi li{
+            display: flex;
+            justify-content: space-between;
+            marjin-bottom: 10px;
+            margin-top: 10px;
+            
+        }
+        .dokon-nomi h3{
+            font-size: 25px;
+            font-weight: 600;
+            display: inline-block;
+            color: white;
+            background-color: blue;
+            border-radius: 10px;
+            padding: 12px 10px;
+            margin-bottom: 10px;
+        }
+        .maxsulot-narxi{
+            font-size: 18px;
+            font-weight: 500;
+            color: green;
+        }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="w-[100%]">
+    <div class="container">
+        <h1 class="title">Dokonlar va Maxsulotlar</h1>
+        <p class="title-desc">Barcha dokonlar va maxsutlar ro'yxati</p>
+
+        <h2 class="barcha-dokonlar">Barcha dokonlar</h2>
+
+            {% for item in dokon_list %}
+                <div class="dokon-card">
+                    <div class="dokon-nomi">
+                        <h3>{{ item.dokon.nomi }}({{item.dokon.manzili}})</h3>
+                    </div>
+                    <ul class="maxsulotlar-listi">
+                        {% for maxsulot in item.maxsulotlar %}
+                            <li>
+                                <p class="maxsulot-nomi">{{ maxsulot.nomi }}</p>
+                                <p class="maxsulot-narxi">{{ maxsulot.narxi }}</p>
+                            </li>
+                        {% endfor %}
+                    
+                    </ul>
+                </div>
+            {% endfor %}
+
+       
+
+    </div>
+</body>
+</html>         
